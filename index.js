@@ -29,16 +29,16 @@ const DEFAULTS = Object.freeze({
 
 module.exports = function(items, options = {}) {
 
+  // Option defaults inheritance:
+  // options.config[columnName] => options => DEFAULTS
+  options = mixin({}, DEFAULTS, options)
+
   let columnConfigs = options.config || {}
   delete options.config // remove config so doesn't appear on every column.
 
   let maxLineWidth = options.maxLineWidth || Infinity
   if (maxLineWidth === 'auto') maxLineWidth = process.stdout.columns || Infinity
   delete options.maxLineWidth // this is a line control option, don't pass it to column
-
-  // Option defaults inheritance:
-  // options.config[columnName] => options => DEFAULTS
-  options = mixin({}, DEFAULTS, options)
 
   options.config = options.config || Object.create(null)
 
